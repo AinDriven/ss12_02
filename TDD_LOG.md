@@ -54,4 +54,8 @@ Repo này dựng sẵn cho Bài 8 bằng `starter/setup-after-task3.js`: ba vòn
 
 | Tên test biên | Tiêu chí hoặc câu của spec | Bản sai cố ý bắt được (chép từ `node ../check.mjs advanced todo-api`) |
 |---|---|---|
-| ... | ... | ... |
+| biên: due_to là ngày không có thật phải báo lỗi (tiêu chí 15) | Tiêu chí 15 (`due_to` phải là ngày có thật) | `ngày chỉ kiểm dạng YYYY-MM-DD, nhận cả ngày không có thật`; `chỉ kiểm ngày của due_from, bỏ qua due_to` |
+| biên: khoảng hạn một ngày due_from bằng due_to vẫn hợp lệ và tính cả hai đầu (tiêu chí 11, 16) | Tiêu chí 11, 16 (khoảng hạn tính cả hai đầu, `due_from === due_to` không bị coi là ngược) | `khoảng hạn một ngày (due_from bằng due_to) bị coi là ngược`; `nhiều bộ lọc chỉ cần thỏa một`; `lọc theo hạn giữ cả việc chưa có hạn`; `due_from không tính ngày đầu`; `due_to không tính ngày cuối` |
+| biên: assignee_id=0 không phải số nguyên dương nên báo lỗi (tiêu chí 14) | Tiêu chí 14 (`assignee_id` phải là số nguyên dương) | `assignee_id nhận số 0` |
+| biên: assignee_id không có trong nhóm không báo lỗi và trả mảng rỗng (tiêu chí 13) | Tiêu chí 13 (`assignee_id` không có trong nhóm trả `[]`, không báo lỗi) | `assignee_id không có trong nhóm báo lỗi thay vì trả mảng rỗng`; `nhiều bộ lọc chỉ cần thỏa một` |
+| biên: ô tìm chỉ có dấu cách coi như rỗng, trả đủ sáu việc (tiêu chí 5, 6) | Tiêu chí 5, 6 (bỏ khoảng trắng thừa, ô tìm rỗng trả đủ 6 việc) | `không bỏ khoảng trắng nào (ô tìm chỉ có dấu cách không còn là rỗng)` |
